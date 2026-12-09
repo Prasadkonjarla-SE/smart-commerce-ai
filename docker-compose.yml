@@ -1,0 +1,16 @@
+﻿services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sc-postgres
+    environment:
+      POSTGRES_USER: sc_admin
+      POSTGRES_PASSWORD: sc_password
+      POSTGRES_DB: smartcommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:
