@@ -1,4 +1,4 @@
-﻿package com.smartcommerce.backend.entity;
+package com.smartcommerce.backend.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;

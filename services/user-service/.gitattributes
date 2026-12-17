@@ -1,0 +1,4 @@
+# Keep the Maven wrapper runnable on every OS regardless of core.autocrlf.
+mvnw      text eol=lf
+*.sh      text eol=lf
+*.cmd     text eol=crlf

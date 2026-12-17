@@ -1,4 +1,4 @@
-﻿package com.smartcommerce.backend.service;
+package com.smartcommerce.backend.service;
 
 import com.smartcommerce.backend.dto.*;
 import com.smartcommerce.backend.entity.Product;

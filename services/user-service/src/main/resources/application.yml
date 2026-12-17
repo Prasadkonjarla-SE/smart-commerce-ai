@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    # Never leak internals in error responses (ProblemDetail handler covers the rest).
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+spring:
+  application:
+    name: user-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/smartcommerce}
+    username: ${DB_USERNAME:sc_admin}
+    password: ${DB_PASSWORD:smartcommerce}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway; Hibernate only checks the mappings against it.
+      ddl-auto: validate
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+
+security:
+  jwt:
+    # HMAC-SHA256 key, at least 32 bytes. The default is for local development only;
+    # every service that validates tokens must use the same JWT_SECRET.
+    secret: ${JWT_SECRET:dev-only-insecure-jwt-secret-change-me-before-sharing}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+    issuer: ${JWT_ISSUER:smart-commerce-user-service}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  pattern:
+    # correlationId comes from the X-Request-Id filter (SLF4J MDC).
+    level: "%5p [${spring.application.name:},%X{correlationId:-}]"

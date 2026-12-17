@@ -1,4 +1,4 @@
-﻿package com.smartcommerce.backend.controller;
+package com.smartcommerce.backend.controller;
 
 import com.smartcommerce.backend.entity.Product;
 import com.smartcommerce.backend.service.ProductService;
