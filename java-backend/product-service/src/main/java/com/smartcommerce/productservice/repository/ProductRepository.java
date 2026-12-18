@@ -1,6 +1,6 @@
-package com.smartcommerce.backend.repository;
+package com.smartcommerce.productservice.repository;
 
-import com.smartcommerce.backend.entity.Product;
+import com.smartcommerce.productservice.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.UUID;

@@ -1,9 +1,9 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 spring:
   application:
-    name: java-backend
+    name: product-service
   threads:
     virtual:
       enabled: true
@@ -15,7 +15,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      # Schema is owned by Flyway (db/migration); Hibernate only validates it.
+      # Schema is owned by Flyway (shared scripts in java-backend/db/migration); Hibernate only validates it.
       ddl-auto: validate
     show-sql: true
     properties:

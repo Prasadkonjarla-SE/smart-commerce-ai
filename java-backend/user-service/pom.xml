@@ -19,8 +19,8 @@
 
     <properties>
         <java.version>21</java.version>
-        <!-- Single source of truth for the shared-database Flyway migrations (see README). -->
-        <shared.migrations.dir>${project.basedir}/../../java-backend/src/main/resources/db/migration</shared.migrations.dir>
+        <!-- Shared Flyway migrations for the single commerce database (java-backend/db/migration). -->
+        <shared.migrations.dir>${project.basedir}/../db/migration</shared.migrations.dir>
     </properties>
 
     <dependencies>

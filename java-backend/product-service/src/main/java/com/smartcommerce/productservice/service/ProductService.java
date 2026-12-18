@@ -1,8 +1,8 @@
-package com.smartcommerce.backend.service;
+package com.smartcommerce.productservice.service;
 
-import com.smartcommerce.backend.dto.*;
-import com.smartcommerce.backend.entity.Product;
-import com.smartcommerce.backend.repository.ProductRepository;
+import com.smartcommerce.productservice.dto.*;
+import com.smartcommerce.productservice.entity.Product;
+import com.smartcommerce.productservice.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
