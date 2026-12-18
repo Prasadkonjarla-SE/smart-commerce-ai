@@ -39,19 +39,19 @@ Metrics (Prometheus names): `auth_login_total{outcome="success|failure"}` and
 
 ## Database migrations
 
-The Flyway scripts live in one place, `java-backend/src/main/resources/db/migration`, and this
+The Flyway scripts live in one place, `java-backend/db/migration`, and this
 module packages them from there (see `shared.migrations.dir` in `pom.xml`) instead of keeping a
 copy. Whichever service starts first applies them; Flyway's lock makes concurrent starts safe.
 Hibernate runs with `ddl-auto=validate`, so a mapping that drifts from the schema fails at startup.
 
 ## Run locally
 
-Requires Java 21 and Docker (no Maven install needed; use the wrapper).
+Requires Java 21 and Docker (no Maven install needed; use the wrapper in `java-backend/`).
 
 ```bash
-docker compose up -d postgres          # from the repo root
-cd services/user-service
-./mvnw spring-boot:run                 # Windows cmd: mvnw.cmd spring-boot:run
+docker compose up -d postgres                   # from the repo root
+cd java-backend
+./mvnw -pl user-service spring-boot:run         # Windows cmd: mvnw.cmd -pl user-service spring-boot:run
 ```
 
 Seeded accounts (from `V2__seed_sample_data.sql`, local use only):
@@ -61,7 +61,7 @@ Seeded accounts (from `V2__seed_sample_data.sql`, local use only):
 ## Verify
 
 ```bash
-./mvnw test     # integration tests on a throwaway pgvector container (needs Docker running)
+./mvnw -pl user-service test   # from java-backend/; integration tests on a throwaway pgvector container (needs Docker)
 
 curl -s -X POST localhost:8081/api/users/login -H 'Content-Type: application/json' \
   -d '{"email":"agent@smartcommerce.test","password":"Agent@123"}'

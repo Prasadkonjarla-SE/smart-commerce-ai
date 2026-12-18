@@ -1,7 +1,7 @@
-package com.smartcommerce.backend.controller;
+package com.smartcommerce.productservice.controller;
 
-import com.smartcommerce.backend.entity.Product;
-import com.smartcommerce.backend.service.ProductService;
+import com.smartcommerce.productservice.entity.Product;
+import com.smartcommerce.productservice.service.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

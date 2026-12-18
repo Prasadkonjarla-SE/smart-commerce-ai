@@ -1,3 +1,3 @@
-package com.smartcommerce.backend.dto;
+package com.smartcommerce.productservice.dto;
 import java.util.List;
 public record AiSearchResponse(List<AiSearchMatch> matches) {}
