@@ -21,5 +21,6 @@
     <modules>
         <module>product-service</module>
         <module>user-service</module>
+        <module>order-service</module>
     </modules>
 </project>

@@ -1,0 +1,62 @@
+server:
+  port: ${SERVER_PORT:8082}
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+spring:
+  application:
+    name: order-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/smartcommerce}
+    username: ${DB_USERNAME:sc_admin}
+    password: ${DB_PASSWORD:smartcommerce}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway (shared scripts in java-backend/db/migration).
+      ddl-auto: validate
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # Jackson 3 serializer (Spring Kafka 4); plain JSON without Java type headers.
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+        # Fail fast instead of blocking a request thread for 60s when Kafka is down.
+        max.block.ms: 3000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+
+security:
+  jwt:
+    # Must match user-service (the token issuer). Dev-only default; set JWT_SECRET anywhere shared.
+    secret: ${JWT_SECRET:dev-only-insecure-jwt-secret-change-me-before-sharing}
+    issuer: ${JWT_ISSUER:smart-commerce-user-service}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{correlationId:-}]"
